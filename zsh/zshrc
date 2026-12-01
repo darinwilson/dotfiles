@@ -1,0 +1,194 @@
+# Shared zsh config, symlinked into every account. Anything specific to one
+# machine or one user goes in ~/.zshrc.local, which is sourced at the end.
+
+export PATH=$HOME/bin:/usr/local/bin:/opt/homebrew/bin:$HOME/.local/bin:$PATH
+export EDITOR="nvim"
+
+[[ -x /opt/homebrew/bin/brew ]] && eval "$(/opt/homebrew/bin/brew shellenv)"
+command -v mise >/dev/null && eval "$(mise activate zsh)"
+
+# zsh switches to vi keybindings when $EDITOR contains "vi"
+bindkey -e
+
+# History
+HISTFILE=~/.zsh_history
+HISTSIZE=50000
+SAVEHIST=10000
+setopt extended_history hist_expire_dups_first hist_ignore_dups hist_ignore_space hist_verify share_history
+
+# Up/down arrows search history for commands starting with what's typed
+autoload -Uz up-line-or-beginning-search down-line-or-beginning-search
+zle -N up-line-or-beginning-search
+zle -N down-line-or-beginning-search
+bindkey '^[[A' up-line-or-beginning-search
+bindkey '^[OA' up-line-or-beginning-search
+bindkey '^[[B' down-line-or-beginning-search
+bindkey '^[OB' down-line-or-beginning-search
+
+# Completion: menu selection, case-insensitive
+mkdir -p ~/.cache/zsh
+autoload -Uz compinit && compinit -d ~/.cache/zsh/zcompdump
+zstyle ':completion:*' menu select
+zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}' 'r:|=*' 'l:|=* r:|=*'
+
+# Directories
+setopt auto_cd auto_pushd pushd_ignore_dups pushd_minus interactive_comments
+alias -g ...='../..'
+alias -g ....='../../..'
+alias -- -='cd -'
+alias d='dirs -v | head -10'
+
+# ls
+export CLICOLOR=1
+alias l='ls -lah'
+alias la='ls -lAh'
+alias ll='ls -lh'
+
+# Prompt: [~/dir ]*(branch)$  -- * when the repo has changes, $ grey after a failed command
+git_prompt() {
+  local branch=$(git symbolic-ref --short -q HEAD 2>/dev/null || git rev-parse --short HEAD 2>/dev/null)
+  [[ -z $branch ]] && return
+  [[ -n $(git status --porcelain 2>/dev/null | head -1) ]] && print -n '%F{247}*%f'
+  print -n "%F{73}(${branch})%f"
+}
+setopt prompt_subst
+PROMPT='%F{68}[%~ ]%f$(git_prompt)%(?.%F{green}.%F{247})%B$%b%f '
+
+####################################################################
+## Customizations
+
+alias zconf="vi ~/.zshrc"
+alias szconf="source ~/.zshrc"
+command -v ccat >/dev/null && alias cat="ccat"
+
+# tmux
+alias tma="tmux attach-session -t"
+alias tmls="tmux list-sessions"
+
+# vim
+#export NVIM_TUI_ENABLE_TRUE_COLOR=1
+#alias vim="NVIM_TUI_ENABLE_TRUE_COLOR=1 nvim"
+alias vi="nvim"
+
+# Disable flow control commands (keeps C-s from freezing everything)
+# (via https://github.com/r00k/dotfiles/blob/master/zshrc)
+stty start undef
+stty stop undef
+
+# git
+alias gst='git status'
+alias gca='git commit -a'
+alias glg='git log --oneline --graph'
+alias gpl='git pull'
+alias gdf='git diff'
+alias gpo='git push origin'
+alias gpp='git pull; git push origin'
+alias gbr='git branch'
+alias gstapp='git stash pop'
+alias gaa='git add -A'
+alias ogh='git config --get remote.origin.url | ruby -ne "puts %{https://github.com/#{\$_.split(/.com[\:\/]/)[-1].gsub(%{.git},%{})}}"| xargs open'
+alias ogl='git config --get remote.origin.url | ruby -ne "puts %{https://gitlab.com/#{\$_.split(/.com[\:\/]/)[-1].gsub(%{.git},%{})}}" | xargs open'
+
+# ruby/rails
+alias be='bundle exec'
+alias ss='spring stop'
+alias vimgem='bundle open'
+alias killpuma='ps | grep puma | grep -v "grep" | cut -f 1 -d " " | xargs kill -9'
+alias rta='bin/rails test:all'
+alias rsp='bundle exec rspec'
+alias rspff='bundle exec rspec --fail-fast'
+
+# kamal
+alias kmd='bin/kamal deploy'
+alias kms='bin/kamal shell'
+alias kmc='bin/kamal console'
+
+# node
+alias npmwtf='rm -rf ./node_modules && npm install'
+alias rnwtf='watchman watch-del-all && rm -rf ./node_modules && npm install && npm start -- --reset-cache'
+alias nr='npm run'
+
+# jekyll
+alias jsrv='bundle exec jekyll serve'
+
+# open website for brew package
+brew-info() { brew info $@ | grep -Eo "^https?://[^[:space:]]+" | xargs open }
+
+# turn off paging for postgres
+alias psql='psql -P pager'
+
+# ios
+alias iosim='open /Applications/Xcode.app/Contents/Developer/Applications/Simulator.app'
+
+# heroku
+alias hr="heroku"
+alias hrc="heroku run rails console"
+
+# elixir
+export ERL_AFLAGS="-kernel shell_history enabled"
+alias phs='iex -S mix phx.server'
+alias mdep='mix deps.get && mix deps.compile'
+alias mem='mix ecto.migrate'
+alias mer='mix ecto.rollback'
+alias ixm='iex -S mix'
+
+# docker
+alias dcu='docker-compose up'
+
+vimdep() {
+  vim -c "cd deps/$1"
+}
+
+gemdoc() {
+  gem rdoc $1 --rdoc
+  (cd `gem env gemdir`/doc/$1*; open rdoc/index.html)
+}
+
+gtrack() {
+  git fetch
+  git branch --track $1 origin/$1
+  git checkout $1
+}
+
+gbrc() {
+  git branch $1
+  git checkout $1
+}
+
+# source: http://paulstamatiou.com/hosting-on-amazon-s3-with-cloudfront/
+flushdns() {
+  dig $1 +trace @a.root-servers.net
+}
+
+# Rails shortcuts that are backwards compatible
+rsrv() {
+  if [ -e "bin/dev" ]
+  then
+    bin/dev
+  elif [ -e "bin/rails" ]
+  then
+    bin/rails s
+  else
+    be rails s
+  fi
+}
+
+rirb() {
+  if [ -e "bin/rails" ]
+  then
+    bin/rails c $1
+  else
+    be rails c $1
+  fi
+}
+
+rdb() {
+  if [ -e "bin/rails" ]
+  then
+    bin/rails dbconsole -p
+  else
+    be rails dbconsole -p
+  fi
+}
+
+[[ -f ~/.zshrc.local ]] && source ~/.zshrc.local

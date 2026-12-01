@@ -1,0 +1,94 @@
+# Laptop-only config. On the laptop, ~/.zshrc.local sources this file.
+
+export PATH=$HOME/.node/bin:/Applications/Postgres.app/Contents/Versions/15/bin:$PATH
+
+export EDITOR="/Users/darin/work/oss/neovim/nvim-macos-arm64/bin/nvim"
+alias nvim="/Users/darin/work/oss/neovim/nvim-macos-arm64/bin/nvim"
+
+export PATH="$PATH:$HOME/.rvm/bin" # Add RVM to PATH for scripting
+
+export NLS_LANG=$LANG
+
+# need this for ERSO
+export USE_MAILCATCHER=yes
+
+export PGDATA=/usr/local/var/postgres
+
+alias vg="vagrant"
+alias exm="exercism"
+
+# projects
+alias cdsad='cd ~/files/music/Song-A-Day\ 2026/mixes'
+
+export N_PREFIX="$HOME/.node"
+
+# link
+#source ~/.linkdevrc
+#alias sshvp='ssh -i ~/.ssh/id_rsa_vportal_prod vportal@video.linktv.org -t "cd sites/vportal; bash -l"'
+
+# java
+export JAVA_HOME="/Library/Java/JavaVirtualMachines/zulu-17.jdk/Contents/Home"
+export PATH=$JAVA_HOME/bin:$PATH
+
+# android
+export ANDROID_HOME=/Users/darin/Library/Android/sdk
+export PATH=$JAVA_HOME/bin:$PATH:$ANDROID_HOME/tools:$ANDROID_HOME/platform-tools
+
+# donorstack
+source ~/.dsdevrc
+alias startredis='redis-server /usr/local/etc/redis.conf'
+
+# aws
+source ~/.awsrc
+
+# petaluma map
+source ~/.aws_env
+
+# server info
+source ~/.servers
+
+# ucb
+source ~/.ucb_env
+#export RAILS_MASTER_KEY=`cat ~/.ucb_rails_master_key`
+
+# pyenv config
+eval "$(pyenv init --path)"
+eval "$(pyenv init -)"
+
+test -e "${HOME}/.iterm2_shell_integration.zsh" && source "${HOME}/.iterm2_shell_integration.zsh"
+
+# added by travis gem
+[ -f /Users/darin/.travis/travis.sh ] && source /Users/darin/.travis/travis.sh
+
+eval "$(rbenv init - zsh)"
+
+export PATH="$HOME/.volta/bin:$HOME/.yarn/bin:$HOME/.config/yarn/global/node_modules/.bin:$PATH"
+
+[ -f "/Users/darin/.ghcup/env" ] && . "/Users/darin/.ghcup/env" # ghcup-env
+
+# Added by LM Studio CLI (lms)
+export PATH="$PATH:/Users/darin/.lmstudio/bin"
+# End of LM Studio CLI section
+
+# Added by Antigravity
+export PATH="/Users/darin/.antigravity/antigravity/bin:$PATH"
+export PATH=$PATH:$HOME/.maestro/bin
+command -v maacs >/dev/null && command -v compdef >/dev/null && source <(maacs complete zsh) || true
+
+# pnpm
+export PNPM_HOME="/Users/darin/Library/pnpm"
+case ":$PATH:" in
+  *":$PNPM_HOME:"*) ;;
+  *) export PATH="$PNPM_HOME:$PATH" ;;
+esac
+# pnpm end
+
+# Added by Devin
+export PATH="/Users/darin/.codeium/windsurf/bin:$PATH"
+
+# bun completions
+[ -s "/Users/darin/.bun/_bun" ] && source "/Users/darin/.bun/_bun"
+
+# bun
+export BUN_INSTALL="$HOME/.bun"
+export PATH="$BUN_INSTALL/bin:$PATH"
