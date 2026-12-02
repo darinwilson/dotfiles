@@ -27,7 +27,7 @@ bindkey '^[OB' down-line-or-beginning-search
 
 # Completion: menu selection, case-insensitive
 mkdir -p ~/.cache/zsh
-autoload -Uz compinit && compinit -d ~/.cache/zsh/zcompdump
+autoload -Uz compinit && compinit -u -d ~/.cache/zsh/zcompdump
 zstyle ':completion:*' menu select
 zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}' 'r:|=*' 'l:|=* r:|=*'
 
