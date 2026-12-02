@@ -44,7 +44,7 @@ alias l='ls -lah'
 alias la='ls -lAh'
 alias ll='ls -lh'
 
-# Prompt: [host ~/dir ]*(branch)$  -- * when the repo has changes, $ grey after a failed command
+# Prompt: [user@host ~/dir ]*(branch)$  -- * when the repo has changes, $ grey after a failed command
 git_prompt() {
   local branch=$(git symbolic-ref --short -q HEAD 2>/dev/null || git rev-parse --short HEAD 2>/dev/null)
   [[ -z $branch ]] && return
@@ -52,7 +52,7 @@ git_prompt() {
   print -n "%F{73}(${branch})%f"
 }
 setopt prompt_subst
-PROMPT='%F{68}[%m %~ ]%f$(git_prompt)%(?.%F{green}.%F{247})%B$%b%f '
+PROMPT='%F{68}[%n@%m %~ ]%f$(git_prompt)%(?.%F{green}.%F{247})%B$%b%f '
 
 ####################################################################
 ## Customizations
