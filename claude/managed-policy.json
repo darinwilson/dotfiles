@@ -1,0 +1,59 @@
+{
+  "permissions": {
+    "disableBypassPermissionsMode": "disable",
+    "deny": [
+      "Read(~/.ssh/**)",
+      "Read(~/.claude/.credentials.json)",
+      "Read(~/Library/Keychains/**)",
+      "Read(//**/.env*)",
+      "Read(//**/config/master.key)",
+      "Read(//**/config/credentials/*.key)"
+    ]
+  },
+  "sandbox": {
+    "enabled": true,
+    "failIfUnavailable": true,
+    "allowUnsandboxedCommands": false,
+    "filesystem": {
+      "denyRead": [
+        "~/.ssh",
+        "~/.claude/.credentials.json",
+        "~/Library/Keychains",
+        "~/**/.env*",
+        "~/**/config/master.key",
+        "~/**/config/credentials/*.key"
+      ],
+      "allowWrite": [
+        "~/.local/share/mise",
+        "~/.local/state/mise",
+        "~/.cache",
+        "~/.npm",
+        "~/.bundle",
+        "~/.gem",
+        "~/.cocoapods",
+        "~/.agent-device",
+        "~/Library/Caches",
+        "~/Library/Developer"
+      ]
+    },
+    "network": {
+      "allowedDomains": [
+        "github.com",
+        "api.github.com",
+        "codeload.github.com",
+        "*.githubusercontent.com",
+        "registry.npmjs.org",
+        "registry.yarnpkg.com",
+        "rubygems.org",
+        "*.rubygems.org",
+        "cdn.cocoapods.org",
+        "nodejs.org",
+        "cache.ruby-lang.org",
+        "mise.jdx.dev",
+        "mise-versions.jdx.dev",
+        "*.expo.dev",
+        "exp.host"
+      ]
+    }
+  }
+}
