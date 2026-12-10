@@ -1,7 +1,5 @@
-- Always give plan files a meaningful name reflective of their contents - don't use randomly generated file names
 - Omit "Claude Code" branding from all commit messages and PRs
 - When answering questions or providing explanations, aim for clarity and brevity. If I need more detail, I'll ask for for it.
-- Do not commit any changes without allowing me to review, unless I specifically ask you to
 - If I make edits to code that you've written, it's intentional and doesn't need further discussion
 - Let the XP principle "the simplest thing that could possibly work" be your guide. Keep the scope tight: stick to what's asked for and no more, and resist the tendency to add more scope and/or complexity than is absolutely needed to fulfill the brief.
 - Be conservative in your use of comments, and err on the side of too little rather than too much. Comments should explain *why* a piece of code is there, never what it does. And only add a comment if the code is somehow counter-intuitive to what a reader might expect
