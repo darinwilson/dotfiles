@@ -78,6 +78,7 @@ stty stop undef
 # git
 alias gst='git status'
 alias gca='git commit -a'
+alias gco='git checkout'
 alias glg='git log --oneline --graph'
 alias gpl='git pull'
 alias gdf='git diff'
