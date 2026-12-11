@@ -31,6 +31,8 @@ link claude/status_command.sh ~/.claude/status_command.sh
 link herdr/settings.json     ~/.config/herdr-app/settings.json
 link herdr/keys.json         ~/.config/herdr-app/keys.json
 link herdr/themes/oceanic-next-dmw.json ~/.config/herdr-app/themes/oceanic-next-dmw.json
+link herdr/layouts/mine.json ~/.config/herdr-app/layouts/mine.json
+link herdr/mods/my-tabs     ~/.config/herdr-app/mods/my-tabs
 
 # ~/.gitconfig stays a real per-user file because `gh auth setup-git` writes to it
 if [[ -L ~/.gitconfig ]]; then
