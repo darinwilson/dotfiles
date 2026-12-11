@@ -28,6 +28,9 @@ link githelpers              ~/.githelpers
 link nvim                    ~/.config/nvim
 link claude/CLAUDE.md        ~/.claude/CLAUDE.md
 link claude/status_command.sh ~/.claude/status_command.sh
+link herdr/settings.json     ~/.config/herdr-app/settings.json
+link herdr/keys.json         ~/.config/herdr-app/keys.json
+link herdr/themes/oceanic-next-dmw.json ~/.config/herdr-app/themes/oceanic-next-dmw.json
 
 # ~/.gitconfig stays a real per-user file because `gh auth setup-git` writes to it
 if [[ -L ~/.gitconfig ]]; then

@@ -1,0 +1,18 @@
+{
+  "zoom": 1,
+  "sounds": {
+    "enabled": true
+  },
+  "font": "SauceCodePro Nerd Font Mono",
+  "font_size": 14,
+  "font_weight": 400,
+  "font_ligatures": false,
+  "terminal_rtl": false,
+  "terminal_line_height": 1,
+  "terminal_cell_width": 0.97,
+  "terminal_scroll_speed": 1,
+  "minimum_contrast": 1,
+  "appearance": "dark",
+  "theme": "oceanic-next-dmw",
+  "telemetry": false
+}
