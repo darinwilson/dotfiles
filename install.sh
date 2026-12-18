@@ -26,6 +26,7 @@ link zsh/zshrc               ~/.zshrc
 link tmux.conf               ~/.tmux.conf
 link githelpers              ~/.githelpers
 link nvim                    ~/.config/nvim
+link rex                     ~/.config/rex
 link claude/CLAUDE.md        ~/.claude/CLAUDE.md
 link claude/status_command.sh ~/.claude/status_command.sh
 link herdr/settings.json     ~/.config/herdr-app/settings.json
